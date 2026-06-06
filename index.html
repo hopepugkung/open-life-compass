@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open Life Compass</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <div class="panel input-panel">
+          <div class="brand-row">
+            <div class="mark" aria-hidden="true">
+              <span></span>
+            </div>
+            <div>
+              <p class="eyebrow">Open Life Compass</p>
+              <h1 id="app-title">Find the next small experiment.</h1>
+            </div>
+          </div>
+
+          <div class="privacy-strip" role="status">
+            <strong>Local-first MVP</strong>
+            <span>No accounts. No scraping. No saved raw text.</span>
+          </div>
+
+          <label class="field-label" for="reflection-input">Your notes</label>
+          <textarea
+            id="reflection-input"
+            spellcheck="true"
+            placeholder="Paste your own journal notes, work reflections, resume snippets, saved ideas, or social excerpts you choose to use."
+          ></textarea>
+
+          <div class="controls" aria-label="Reflection controls">
+            <button class="primary-button" id="analyze-button" type="button">
+              Analyze
+            </button>
+            <button class="ghost-button" id="sample-button" type="button">
+              Sample
+            </button>
+            <button class="ghost-button" id="clear-button" type="button">
+              Clear
+            </button>
+          </div>
+
+          <div class="guardrail-grid" aria-label="Project boundaries">
+            <div>
+              <strong>Self-use only</strong>
+              <span>Do not analyze another person.</span>
+            </div>
+            <div>
+              <strong>Patterns, not labels</strong>
+              <span>Outputs are starting points.</span>
+            </div>
+            <div>
+              <strong>No diagnosis</strong>
+              <span>Not medical or mental-health advice.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel result-panel" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Reflection report</p>
+              <h2 id="result-title">Waiting for signal</h2>
+            </div>
+            <div class="score-ring" aria-label="Input signal strength">
+              <span id="signal-score">0</span>
+            </div>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <div class="compass-art" aria-hidden="true">
+              <div class="needle"></div>
+            </div>
+            <p>Add your own text to generate interests, values, energy patterns, strengths, and next-step experiments.</p>
+          </div>
+
+          <div id="report" class="report hidden">
+            <section class="report-section">
+              <h3>Interest Signals</h3>
+              <div id="interest-list" class="chip-list"></div>
+            </section>
+
+            <section class="report-section">
+              <h3>Values And Motives</h3>
+              <ul id="value-list" class="insight-list"></ul>
+            </section>
+
+            <section class="report-section">
+              <h3>Energy Pattern</h3>
+              <p id="energy-summary" class="summary-text"></p>
+            </section>
+
+            <section class="report-section">
+              <h3>Strength Signals</h3>
+              <ul id="strength-list" class="insight-list"></ul>
+            </section>
+
+            <section class="report-section">
+              <h3>Next Small Experiments</h3>
+              <div id="experiment-list" class="experiment-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
